@@ -26,7 +26,12 @@
             <option value="dogecoin">DOGE / USD</option>
           </select>
         </div>
-        <div class="interval-buttons">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="chart">Chart</button>
+          <button class="tab-btn" data-tab="backtest">Q Backtest</button>
+        </div>
+        <!-- Chart-only controls -->
+        <div class="interval-buttons" id="intervalButtons">
           <button class="interval-btn" data-days="1">1D</button>
           <button class="interval-btn" data-days="7">1W</button>
           <button class="interval-btn active" data-days="30">1M</button>
@@ -43,7 +48,8 @@
       </div>
     </header>
 
-    <main class="chart-container">
+    <!-- Chart Tab -->
+    <main class="chart-container" id="chartTab">
       <div class="chart-info">
         <span id="symbolLabel">Bitcoin / USD</span>
         <span class="chart-type-badge">Price (USD)</span>
@@ -64,8 +70,104 @@
         <div class="ohlc-bar" id="ohlcBar"></div>
       </div>
     </main>
+
+    <!-- Backtest Tab -->
+    <main class="bt-container" id="backtestTab" style="display:none">
+      <div class="bt-header">
+        <div class="bt-title-row">
+          <span class="bt-title">ICT Quarterly Theory — Daily Cycle Backtest</span>
+          <span class="bt-subtitle" id="btSubtitle">Analysing which Q session historically moves price the most (90 days, hourly data)</span>
+        </div>
+        <div class="bt-controls">
+          <label>Lookback
+            <select id="btDays">
+              <option value="30">30 days</option>
+              <option value="60">60 days</option>
+              <option value="90" selected>90 days</option>
+            </select>
+          </label>
+          <label>Direction
+            <select id="btDir">
+              <option value="long">Long (buy open)</option>
+              <option value="short">Short (sell open)</option>
+            </select>
+          </label>
+          <button class="run-btn" id="runBacktest">&#9654; Run</button>
+        </div>
+      </div>
+
+      <div class="bt-loading" id="btLoading" style="display:none">
+        <div class="spinner"></div><span>Fetching historical data…</span>
+      </div>
+      <div class="bt-error" id="btError" style="display:none">
+        &#9888; Failed to load data. <button onclick="runBacktest()">Retry</button>
+      </div>
+
+      <!-- Summary cards -->
+      <div class="bt-cards" id="btCards" style="display:none">
+        <div class="bt-card" id="card-Q1">
+          <div class="bt-card-label">Q1 <span class="bt-card-time">18:00 – 00:00 NY</span></div>
+          <div class="bt-card-phase">Accumulation</div>
+          <div class="bt-card-winrate" id="wr-Q1">—</div>
+          <div class="bt-card-bar-wrap"><div class="bt-card-bar" id="bar-Q1"></div></div>
+          <div class="bt-card-stats" id="stats-Q1">—</div>
+        </div>
+        <div class="bt-card" id="card-Q2">
+          <div class="bt-card-label">Q2 <span class="bt-card-time">00:00 – 06:00 NY</span></div>
+          <div class="bt-card-phase">Manipulation</div>
+          <div class="bt-card-winrate" id="wr-Q2">—</div>
+          <div class="bt-card-bar-wrap"><div class="bt-card-bar" id="bar-Q2"></div></div>
+          <div class="bt-card-stats" id="stats-Q2">—</div>
+        </div>
+        <div class="bt-card" id="card-Q3">
+          <div class="bt-card-label">Q3 <span class="bt-card-time">06:00 – 12:00 NY</span></div>
+          <div class="bt-card-phase">Distribution</div>
+          <div class="bt-card-winrate" id="wr-Q3">—</div>
+          <div class="bt-card-bar-wrap"><div class="bt-card-bar" id="bar-Q3"></div></div>
+          <div class="bt-card-stats" id="stats-Q3">—</div>
+        </div>
+        <div class="bt-card" id="card-Q4">
+          <div class="bt-card-label">Q4 <span class="bt-card-time">12:00 – 18:00 NY</span></div>
+          <div class="bt-card-phase">Cont. / Reversal</div>
+          <div class="bt-card-winrate" id="wr-Q4">—</div>
+          <div class="bt-card-bar-wrap"><div class="bt-card-bar" id="bar-Q4"></div></div>
+          <div class="bt-card-stats" id="stats-Q4">—</div>
+        </div>
+      </div>
+
+      <!-- Win-rate bar chart -->
+      <div class="bt-chart-wrap" id="btChartWrap" style="display:none">
+        <canvas id="btChart" height="160"></canvas>
+      </div>
+
+      <!-- Trade log table -->
+      <div class="bt-table-wrap" id="btTableWrap" style="display:none">
+        <div class="bt-table-title">Trade Log <span id="btTradeCount"></span></div>
+        <div class="bt-table-scroll">
+          <table class="bt-table" id="btTable">
+            <thead>
+              <tr>
+                <th>Date (NY)</th>
+                <th>Q</th>
+                <th>Session</th>
+                <th>Entry $</th>
+                <th>Exit $</th>
+                <th>Change %</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="btTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bt-disclaimer">
+        &#9432; Statistical analysis only. Past performance does not predict future results. Not financial advice.
+      </div>
+    </main>
   </div>
 
   <script src="app.js"></script>
+  <script src="backtest.js"></script>
 </body>
 </html>
