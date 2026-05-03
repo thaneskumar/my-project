@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Price Chart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.1.1/dist/chartjs-chart-financial.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">&#9670; CryptoChart</span>
+      </div>
+      <div class="header-center">
+        <div class="symbol-selector">
+          <select id="coinSelect">
+            <option value="bitcoin">BTC / USD</option>
+            <option value="ethereum">ETH / USD</option>
+            <option value="solana">SOL / USD</option>
+            <option value="ripple">XRP / USD</option>
+            <option value="dogecoin">DOGE / USD</option>
+          </select>
+        </div>
+        <div class="interval-buttons">
+          <button class="interval-btn" data-days="1">1D</button>
+          <button class="interval-btn" data-days="7">1W</button>
+          <button class="interval-btn active" data-days="30">1M</button>
+          <button class="interval-btn" data-days="90">3M</button>
+          <button class="interval-btn" data-days="365">1Y</button>
+          <button class="interval-btn" data-days="max">All</button>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="price-display">
+          <span class="current-price" id="currentPrice">—</span>
+          <span class="price-change" id="priceChange">—</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="chart-container">
+      <div class="chart-info">
+        <span id="symbolLabel">Bitcoin / USD</span>
+        <span class="chart-type-badge">Price (USD)</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="priceChart"></canvas>
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="spinner"></div>
+          <span>Loading chart data...</span>
+        </div>
+        <div class="error-overlay" id="errorOverlay" style="display:none">
+          <span>&#9888; Failed to load data. Please try again.</span>
+          <button onclick="loadChartData()">Retry</button>
+        </div>
+      </div>
+      <div class="chart-footer">
+        <span class="data-source">Data: CoinGecko</span>
+        <div class="ohlc-bar" id="ohlcBar"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
